@@ -86,6 +86,33 @@ This guarantees **zero corruption of domain-specific vocabulary**.
 
 ---
 
+## Customizing for Other Languages
+
+This pipeline is not limited to Turkish. The underlying **NLLB-200** model supports over 200 languages.
+
+To change the target language, modify the `TGT_LANG` constant inside `live_en_tr.py`.
+
+Examples:
+
+- **French**
+
+  ```python
+  TGT_LANG = "fra_Latn"
+  ```
+- **German**
+
+  ```python
+  TGT_LANG = "deu_Latn"
+  ```
+
+The default setting for Turkish is:
+
+```python
+TGT_LANG = "tur_Latn"
+```
+
+You can find the full list of supported FLORES-200 language codes in the official NLLB documentation.
+
 ## Installation
 
 ### 1. Create Virtual Environment
