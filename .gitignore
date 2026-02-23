@@ -1,0 +1,18 @@
+# Python ortamları
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Derlenmiş dosyalar ve önbellek
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# İşletim sistemi dosyaları
+.DS_Store
+
+# İndirilmiş/Dönüştürülmüş Model Ağırlıkları (Depoya pushlanmamalıdır)
+nllb-200-ct2/
