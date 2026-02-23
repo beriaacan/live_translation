@@ -88,32 +88,26 @@ This guarantees **zero corruption of domain-specific vocabulary**.
 
 ## Customizing for Other Languages
 
-This pipeline is not limited to Turkish. The underlying **NLLB-200** model supports over 200 languages.
+The pipeline is highly flexible and can be adapted for any language pair supported by Whisper and NLLB-200.
 
-To change the target language, modify the `TGT_LANG` constant inside `live_en_tr.py`.
+**1. Changing Target Language (MT)**
 
-Examples:
+NLLB-200 supports 200+ languages. To change the output language, modify `TGT_LANG` in `live_en_tr.py`:
 
-- **French**
+* **French:** `TGT_LANG = "fra_Latn"`
+* **German:** `TGT_LANG = "deu_Latn"`
+* **Spanish:** `TGT_LANG = "spa_Latn"`
 
-  ```python
-  TGT_LANG = "fra_Latn"
-  ```
-- **German**
+**2. Changing Source Language (ASR)**
 
-  ```python
-  TGT_LANG = "deu_Latn"
-  ```
+By default, the system is optimized for English input using `.en` models. If the source language is different (e.g., German to Turkish):
 
-The default setting for Turkish is:
+* **Language Setting:** Inside `ASRWorker`, change `language="en"` to your source language code (e.g., `language="de"`). Alternatively, set `language=None` to enable **auto-detection**.
+* **Model Selection:** You must update the `WHISPER_SIZE` constant to a multilingual model. Change it from `"small.en"` to `"small"` (or `"medium"`, `"large-v3"` depending on your hardware) because `.en` models only understand English.
 
-```python
-TGT_LANG = "tur_Latn"
-```
+---
 
-You can find the full list of supported FLORES-200 language codes in the official NLLB documentation.
 
-## Installation
 
 ### 1. Create Virtual Environment
 
